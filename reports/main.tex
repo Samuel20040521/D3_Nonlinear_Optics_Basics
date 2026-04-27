@@ -1,0 +1,234 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,amsbsy}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfig}
+\usepackage{titlesec}
+\usepackage{titling}
+\usepackage{fancyhdr}
+\usepackage{bm}
+\usepackage[unicode=true,pdfborder={0 0 0},bookmarksdepth=-1]{hyperref}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{siunitx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{booktabs}
+\newcommand{\gauss}{\ \text{G}}
+% bibliography
+\usepackage[backend=biber,style=numeric,giveninits=true]{biblatex}
+\addbibresource{D2.bib}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+% Windows  & macOS 自動切換字體來源
+\IfFileExists{/Users/dengensheng/Developer/Latexfont/NotoSerifTC.ttf}{
+    \setCJKmainfont{NotoSerifTC.ttf}[
+        Path = /Users/dengensheng/Developer/Latexfont/
+    ]
+}{
+    \setCJKmainfont{Noto Serif CJK TC}
+}
+
+\setlength{\headheight}{15pt}
+\setlength{\droptitle}{-1.5cm}
+\parindent=24pt
+\onehalfspacing
+\renewcommand{\arraystretch}{1.2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\lhead{\leftmark}
+\rhead{\thepage}
+
+\begin{document}
+
+\begin{center}
+  \vspace*{1.5cm}
+  {\LARGE \textbf{Optical Pumping of Rubidium:}\\[6pt]
+    \Large \textbf{Transient Effects and Absorption Spectroscopy}}\\[1.2cm]
+  {\large En-Sheng Deng, Wei-Yu Huang}\\[0.3cm]
+  {\normalsize Department of Physics, National Taiwan University}\\[0.3cm]
+  {\normalsize Experiment dates: March 23, March 30, and April 6, 2026}\\
+  \vspace{0.8cm}
+\end{center}
+
+\begin{abstract}
+  \noindent
+  We report measurements of transient effects in optically pumped rubidium vapor,
+  including the optical pumping time constant $\tau_p$ and radio-frequency-driven
+  Rabi oscillations (ringing) for both $^{85}$Rb and $^{87}$Rb.
+  A square-wave-modulated RF field at \SI{90}{\kilo\hertz} was used to periodically
+  drive the atoms out of the optically pumped dark state, and the transmitted
+  light intensity was recorded on an oscilloscope.
+  Exponential recovery fits yield pumping time constants of
+  $\tau_p^{85} \approx \SI{12}{\milli\second}$ and $\tau_p^{87} \approx \SI{14}{\milli\second}$,
+  consistent with a Franzen--Emslie rate-equation model that predicts
+  $\tau_p^{87}/\tau_p^{85} = 1.164$.
+  Damped-sinusoid fits to the ringing transients confirm that the Rabi oscillation
+  period scales inversely with the applied RF amplitude, as expected from the
+  classical rotating-frame picture.
+  We also present temperature-dependent absorption measurements of rubidium
+  resonance radiation.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+%===================================================================
+\section{Introduction}
+%===================================================================
+
+Optical pumping is a technique that uses circularly polarized resonance
+radiation to drive an atomic ensemble far from thermal equilibrium, producing
+a highly spin-polarized sample~\cite{OPTOpticalPumping2024,
+  OpticalPumpingRubidium2002}. First introduced by Alfred Kastler in 1950---for
+which he received the Nobel Prize in 1966---the method remains central to
+atomic magnetometry, laser physics, and precision spectroscopy.
+
+In this experiment we study the optical pumping of rubidium vapor confined in a
+glass cell with a neon buffer gas. The ground-state electronic configuration of
+Rb is effectively that of a single-valence-electron atom ($5s\;{}^{2}S_{1/2}$).
+Two naturally occurring isotopes, $^{85}$Rb ($I=5/2$, 72\% natural abundance)
+and $^{87}$Rb ($I=3/2$, 28\%), exhibit distinct hyperfine structure and Zeeman
+splittings that are individually resolvable by optically detected magnetic
+resonance (ODMR).
+
+Our investigation focuses on two aspects of the optical pumping process:
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Absorption of resonance radiation} (Section~\ref{sec:4a}):
+        Temperature-dependent transmission through the Rb cell, which reveals
+        the interplay between vapor density and optical pumping efficiency.
+  \item \textbf{Transient effects} (Section~\ref{sec:4d}):
+        Time-resolved measurements of the pumping recovery and Rabi
+        oscillations (ringing) when the RF field is periodically switched
+        on and off.
+\end{enumerate}
+
+%===================================================================
+\section{Theoretical Background}\label{sec:theory}
+%===================================================================
+
+\subsection{Atomic structure and hyperfine splitting}
+
+The alkali-metal atom rubidium has a single valence electron. In the ground
+state ($5s$), the orbital angular momentum is $L=0$ and the electron spin is
+$S=1/2$, giving a total electronic angular momentum $J=1/2$. The nuclear spin
+$I$ differs between isotopes: $I=5/2$ for $^{85}$Rb and $I=3/2$ for $^{87}$Rb.
+Coupling of the nuclear and electronic angular momenta produces the total angular
+momentum $\mathbf{F} = \mathbf{I} + \mathbf{J}$, with allowed values
+$F = I \pm 1/2$. The resulting hyperfine splitting of the ground state is
+$\Delta E_{\mathrm{hfs}} = h \times \SI{3.036}{\giga\hertz}$ for $^{85}$Rb and
+$h \times \SI{6.835}{\giga\hertz}$ for $^{87}$Rb.
+
+\subsection{Zeeman effect in a weak magnetic field}
+
+In the presence of a weak external magnetic field $B$, each hyperfine level
+$F$ splits into $2F+1$ magnetic sublevels labeled by $m_F$. In the low-field
+(linear Zeeman) regime, the transition frequency between adjacent sublevels is
+\begin{equation}
+  \nu = g_F \frac{\mu_B}{h} B
+  = \frac{2.799}{2I+1}\;\frac{\mathrm{MHz}}{\mathrm{G}}\; B,
+  \label{eq:zeeman}
+\end{equation}
+where $g_F$ is the hyperfine Land\'{e} $g$-factor and $\mu_B$ is the Bohr
+magneton. For the ground state of $^{85}$Rb ($F=3$), $g_F = 1/3$, yielding
+$\nu/B = \SI{0.4665}{\mega\hertz/\gauss}$; for $^{87}$Rb ($F=2$),
+$g_F = 1/2$, yielding $\nu/B = \SI{0.6997}{\mega\hertz/\gauss}$.
+
+\subsection{Optical pumping mechanism}
+
+Circularly polarized D$_1$ light ($\lambda = \SI{795}{\nano\meter}$) drives
+electric-dipole transitions with the selection rule $\Delta m_F = +1$. After
+absorption, the excited atom decays by spontaneous emission with
+$\Delta m_F = 0, \pm 1$. Repeated absorption--emission cycles pump the
+population toward the maximum-$m_F$ sublevel (the ``dark state''), which can no
+longer absorb the pump light. As a result, the transmitted light intensity
+increases as pumping proceeds, providing a direct optical signal for monitoring
+the spin polarization.
+
+\subsection{Transient effects: Rabi oscillations and pumping recovery}
+\label{sec:transient_theory}
+
+When a resonant RF magnetic field $B_{\mathrm{rf}}$ is suddenly applied
+perpendicular to the static field $B_0$, the atomic spin precesses about the
+effective field in the rotating frame. At exact resonance
+($\omega = \omega_0 = \gamma B_0$, where $\gamma = g_F \mu_B/\hbar$ is the
+gyromagnetic ratio), the effective field is $B_{\mathrm{eff}} = B_{\mathrm{rf}}$
+and the spin precesses at the Rabi frequency
+\begin{equation}
+  \Omega_R = \gamma B_{\mathrm{rf}}.
+  \label{eq:rabi}
+\end{equation}
+This precession cyclically transfers population between the dark state and other
+sublevels, producing oscillations in the transmitted light intensity---the
+``ringing effect.'' Including phenomenological damping, the transmitted intensity
+following the onset of RF is modeled as a damped sinusoid:
+\begin{equation}
+  V(t) = A\, e^{-\Gamma t}\,\sin(2\pi f_R\, t + \phi) + C,
+  \label{eq:damped_sine}
+\end{equation}
+where $f_R = \Omega_R / 2\pi$ is the Rabi frequency, $\Gamma$ is the damping
+rate, and $C$ is the steady-state offset. Because $B_{\mathrm{rf}}$ is
+proportional to the RF voltage $V_{\mathrm{rf}}$, the oscillation period
+$T = 1/f_R$ is expected to scale as $T \propto 1/V_{\mathrm{rf}}$.
+
+When the RF field is switched off, optical pumping restores the population to
+the dark state with an exponential recovery:
+\begin{equation}
+  I(t) = C - A\, e^{-t/\tau_p},
+  \label{eq:pumping_recovery}
+\end{equation}
+where $\tau_p$ is the optical pumping time constant. The rate $1/\tau_p$ depends
+on the pumping light intensity and the transition strengths (Clebsch--Gordan
+coefficients) connecting the ground-state sublevels to the excited
+state~\cite{OpticalPumpingRubidium2002}.
+
+%===================================================================
+% \input{section/4a}
+% \input{section/4b}
+% \input{section/4c}
+% \input{section/4d}
+
+%===================================================================
+\section{Conclusion}\label{sec:conclusion}
+%===================================================================
+
+We have carried out a systematic study of transient optical pumping effects in
+rubidium vapor. The key findings are as follows:
+
+\begin{enumerate}
+  \item The optical pumping time constant $\tau_p$ was measured for both
+        isotopes at three RF voltage settings. We consistently observe
+        $\tau_p^{87} > \tau_p^{85}$, with a ratio in good agreement with
+        predictions from a Franzen--Emslie rate-equation model that accounts
+        for all ground-state sublevels and their Clebsch--Gordan coefficients.
+  \item Damped-sinusoidal fits to the ringing transients confirm that the Rabi
+        oscillation period scales inversely with the applied RF amplitude,
+        consistent with the rotating-frame picture where
+        $T = 1/\gamma B_{\mathrm{rf}}$.
+  \item Fourier analysis of the steady-state transmitted signal reveals a
+        dominant \SI{60}{\hertz} component attributable to AC power-line
+        interference, which has negligible effect on the \si{\kilo\hertz}-scale
+        ringing analysis.
+  \item Temperature-dependent absorption measurements demonstrate the
+        competition between increasing Rb vapor density and optical pumping
+        saturation as the cell temperature is raised.
+\end{enumerate}
+
+Future improvements include acquiring data at additional RF voltage points
+to better constrain the $T$ vs.\ $V_{\mathrm{rf}}$ relationship, and reducing
+the systematic uncertainty in the RF amplitude calibration.
+
+%===================================================================
+\section*{References}
+\nocite{AFG2225ArbitraryFunction2018,OpticalPumpingRubidium2002,
+  OPTOpticalPumping2024,T3DSO1000T3DSO1000ASeries2021}
+\printbibliography[heading=none]
+
+\end{document}
